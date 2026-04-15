@@ -1,5 +1,5 @@
 "use server";
-
+import api from "@/lib/api";
 import { redirect } from "next/navigation";
 import { login, logout } from "@/lib/auth";
 

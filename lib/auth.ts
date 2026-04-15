@@ -1,5 +1,5 @@
 "use server";
-
+import {ReptrackAPI} from "@/services/api"
 import { cookies } from "next/headers";
 
 export async function getSession() {
@@ -15,7 +15,15 @@ export async function getSession() {
 
 export async function login(email: string, password: string) {
   // Mock auth — replace with real auth later
-  if (email && password) {
+  const apiClient = new ReptrackAPI();
+  const response = await apiClient.request("/users/sign_in", {
+    method: "POST",
+    body: JSON.stringify({ user: { email, password } }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  if (response.ok) {
     const cookieStore = await cookies();
     cookieStore.set("reptrack_session", JSON.stringify({ email, name: "Gym Admin" }), {
       httpOnly: true,
